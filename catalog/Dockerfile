@@ -1,4 +1,4 @@
-FROM node 24.23.0
+FROM nodejs 24.23.0
 #move the app to /app
 WORKDIR /app
 COPY package.json ./
