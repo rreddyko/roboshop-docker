@@ -1,0 +1,27 @@
+services:
+  mongodb:
+    image: monogdb:1.0.0
+    build: ./mongodb #Docker file exists in this root folder ./mongodb
+    container_name: mongodb # --name mongodb
+  catalog:
+    image: catalog:1.0.0
+    build: ./catalog
+    container_name: catalog
+    depends_on:
+      - mongodb
+  redis:
+    container_name: redis
+    image: redis:7.4.12
+  user:
+    image: user:1.0.0
+    build: ./User
+    container_name: user
+    depends_on:
+      - mongodb
+      - redis
+
+#docker network create roboshop ; default for all networks
+networks:
+  default:
+    driver: bridge
+    name: roboshop
