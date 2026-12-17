@@ -63,6 +63,18 @@ services:
       AMQP_PASS: "roboshop123"
     depends_on:
       - rabbitmq
+  frontend:
+    image: frontend:1.0.0
+    build: ./frontend
+    container_name: frontend
+    depends_on:
+      - catalog
+      - user
+      - cart
+      - shipping
+      - payment
+    ports:
+      - "80:80" # -p80:80
 #docker network create roboshop ; default for all networks
 networks:
   default:
