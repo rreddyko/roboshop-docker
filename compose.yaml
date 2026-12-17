@@ -23,9 +23,10 @@ services:
     image: cart:1.0.0
     build: ./cart
     container_name: cart
-    depends_on:
-      - catalog
-      - redis
+    environment:
+      REDIS_HOST: "redis"
+      CATALOGUE_HOST: "catalog"
+      CATALOGUE_PORT: "8080"
   mysql:
     image: mysql:1.0.0
     build: ./mysql
