@@ -4,7 +4,7 @@ WORKDIR /app
 COPY package.json ./
 COPY *.js ./
 RUN npm install
-ENV MONGO_URL="mongodb://mongo:27017/u"
+ENV MONGO_URL="mongodb://mongo:27017/users"
     REDIS_URL="redis://redis:6379"
 CMD ["node", "server.js"]
 EXPOSE 8080
