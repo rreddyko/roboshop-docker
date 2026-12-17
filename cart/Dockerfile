@@ -6,6 +6,6 @@ COPY *.js ./
 RUN npm install
 ENV REDIS_HOST=redis \
     catalogue_HOST=catalog \
-    catalogue_PORT=8080 \
+    catalogue_PORT=8080 
 CMD ["node", "server.js"]
 EXPOSE 8080
