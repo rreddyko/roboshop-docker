@@ -13,7 +13,7 @@ services:
       - mongodb
   redis:
     container_name: redis
-    image: rameshgav/redis:7.4.12
+    image: redis:7.4.12
     volumes:
       - redis-data:/data
   user:
@@ -51,7 +51,7 @@ services:
     depends_on:
       - mysql
   rabbitmq:
-    image: rameshgav/rabbitmq:3.13
+    image: rabbitmq:3.13
     container_name: rabbitmq
     environment:
       RABBITMQ_DEFAULT_USER: "roboshop"
