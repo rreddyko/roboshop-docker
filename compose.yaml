@@ -1,30 +1,30 @@
 services:
   mongodb:
-    image: monogdb:1.0.0
+    image: rameshgav/monogdb:1.0.0
     build: ./mongodb #Docker file exists in this root folder ./mongodb
     container_name: mongodb # --name mongodb
     volumes:
       - mongodb-data:/data/db # mounting the mongodb-data volume to /data/db folder of mongodb container
   catalog:
-    image: catalog:1.0.0
+    image: rameshgav/catalog:1.0.0
     build: ./catalog
     container_name: catalog
     depends_on:
       - mongodb
   redis:
     container_name: redis
-    image: redis:7.4.12
+    image: rameshgav/redis:7.4.12
     volumes:
       - redis-data:/data
   user:
-    image: user:1.0.0
+    image: rameshgav/user:1.0.0
     build: ./User
     container_name: user
     depends_on:
       - mongodb
       - redis
   cart:
-    image: cart:1.0.0
+    image: rameshgav/cart:1.0.0
     build: ./cart
     container_name: cart
     environment:
@@ -32,7 +32,7 @@ services:
       CATALOGUE_HOST: "catalog"
       CATALOGUE_PORT: "8080"
   mysql:
-    image: mysql:1.0.0
+    image: rameshgav/mysql:1.0.0
     build: ./mysql
     container_name: mysql
     environment:
@@ -40,7 +40,7 @@ services:
     volumes:
       - mysql-data:/var/lib/mysql
   shipping:
-    image: shipping:1.0.0
+    image: rameshgav/shipping:1.0.0
     build: ./shipping
     container_name: shipping
     environment:
@@ -51,7 +51,7 @@ services:
     depends_on:
       - mysql
   rabbitmq:
-    image: rabbitmq:3.13
+    image: rameshgav/rabbitmq:3.13
     container_name: rabbitmq
     environment:
       RABBITMQ_DEFAULT_USER: "roboshop"
@@ -59,7 +59,7 @@ services:
     volumes:
       - rabbitmq-data:/var/lib/rabbitmq
   payment:
-    image: payment:1.0.0
+    image: rameshgav/payment:1.0.0
     build: ./payment
     container_name: payment
     environment:
@@ -73,7 +73,7 @@ services:
     depends_on:
       - rabbitmq
   frontend:
-    image: frontend:1.0.0
+    image: rameshgav/frontend:1.0.0
     build: ./frontend
     container_name: frontend
     depends_on:
