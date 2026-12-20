@@ -12,6 +12,7 @@ RUN addgroup -S roboshop && adduser -S roboshop -G roboshop && \
     chown -R roboshop:roboshop /app
 COPY --from=builder /install /usr/local
 COPY *.py .
+USER roboshop
 CMD ["gunicorn", "--config", "gunicorn.conf.py", "--no-control-socket", "payment:app"]
 
 # FROM python:3.14 As builder
